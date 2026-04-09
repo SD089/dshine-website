@@ -1,0 +1,20 @@
+uploads = []
+outputs = []
+
+[[generated]]
+id = "vF8qH469r1dd3-YvYbwSi"
+uri = "file://artifacts/dshine/public/images/hero-car.png"
+type = "image"
+title = "Black sports car hero"
+
+[[generated]]
+id = "Mn_5pdl-vKRBbv9jfym6I"
+uri = "file://artifacts/dshine/public/images/polishing.png"
+type = "image"
+title = "Car polishing close up"
+
+[[generated]]
+id = "QHOleflqlvtM5ga_YgKIB"
+uri = "file://artifacts/dshine/public/images/interior.png"
+type = "image"
+title = "Luxury car interior"
