@@ -25,7 +25,6 @@ const faqs = [
 
 const stats = [
   { value: "500+", label: "Fahrzeuge aufbereitet" },
-  { value: "10+", label: "Jahre Erfahrung" },
   { value: "100%", label: "Zufriedenheitsgarantie" },
   { value: "3", label: "Premium-Pakete" },
 ];
@@ -97,7 +96,7 @@ export default function Home() {
         {/* Stats bar */}
         <div className="relative z-10 border-t border-white/10 bg-black/60 backdrop-blur-sm">
           <div className="container mx-auto px-6">
-            <div className="grid grid-cols-2 md:grid-cols-4 divide-x divide-white/10">
+            <div className="grid grid-cols-1 md:grid-cols-3 divide-x divide-white/10">
               {stats.map((s, i) => (
                 <div key={i} className="py-6 px-8 text-center">
                   <div className="text-2xl md:text-3xl font-black text-white tracking-tight">{s.value}</div>
