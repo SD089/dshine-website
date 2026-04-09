@@ -1,3 +1,4 @@
+import { useEffect } from "react";
 import { Layout } from "@/components/layout";
 import { Button } from "@/components/ui/button";
 import { Link, useLocation } from "wouter";
@@ -7,6 +8,16 @@ import { ChevronRight, ShieldCheck, Sparkles, Timer, Check } from "lucide-react"
 export default function Home() {
   const [, setLocation] = useLocation();
   const { data: packages, isLoading } = useListPackages();
+
+  useEffect(() => {
+    const hash = window.location.hash.replace("#", "");
+    if (hash) {
+      setTimeout(() => {
+        const el = document.getElementById(hash);
+        if (el) el.scrollIntoView({ behavior: "smooth" });
+      }, 100);
+    }
+  }, []);
 
   const handleBook = (id: number) => {
     setLocation(`/buchen?package=${id}`);
@@ -44,7 +55,7 @@ export default function Home() {
             <Link href="/buchen" className="h-14 px-10 inline-flex items-center justify-center bg-primary text-white text-sm font-bold uppercase tracking-widest hover:bg-primary/90 transition-colors">
               Jetzt Buchen <ChevronRight className="ml-2 w-4 h-4" />
             </Link>
-            <a href="#packages" className="h-14 px-10 inline-flex items-center justify-center bg-white/5 text-white text-sm font-bold uppercase tracking-widest hover:bg-white/10 transition-colors border border-white/10">
+            <a href="#booking" className="h-14 px-10 inline-flex items-center justify-center bg-white/5 text-white text-sm font-bold uppercase tracking-widest hover:bg-white/10 transition-colors border border-white/10">
               Pakete ansehen
             </a>
           </div>
@@ -87,7 +98,7 @@ export default function Home() {
       </section>
 
       {/* Packages */}
-      <section id="packages" className="py-32 bg-black">
+      <section id="booking" className="py-32 bg-black">
         <div className="container mx-auto px-4">
           <div className="text-center mb-24">
             <h2 className="text-4xl md:text-5xl font-bold uppercase tracking-tighter mb-6">Unsere <span className="text-primary">Pakete</span></h2>
