@@ -93,7 +93,7 @@ export default function AdminLogin() {
 
             <Button 
               type="submit" 
-              className="w-full h-14 rounded-none text-sm font-bold uppercase tracking-widest bg-primary hover:bg-primary/90 text-white transition-colors"
+              className="w-full h-14 rounded-none text-sm font-bold uppercase tracking-widest bg-white hover:bg-white/80 text-black transition-colors"
               disabled={login.isPending}
             >
               {login.isPending ? "Prüfe..." : "Einloggen"}

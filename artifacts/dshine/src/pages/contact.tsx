@@ -187,7 +187,7 @@ export default function Contact() {
 
                   <Button 
                     type="submit" 
-                    className="w-full md:w-auto px-12 h-14 rounded-none text-sm font-bold uppercase tracking-widest bg-primary hover:bg-primary/90 text-white transition-colors"
+                    className="w-full md:w-auto px-12 h-14 rounded-none text-sm font-bold uppercase tracking-widest bg-white hover:bg-white/80 text-black transition-colors"
                     disabled={submitContact.isPending}
                   >
                     {submitContact.isPending ? "Wird gesendet..." : "Nachricht Senden"}

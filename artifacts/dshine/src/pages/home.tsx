@@ -52,7 +52,7 @@ export default function Home() {
           </p>
           
           <div className="flex flex-col sm:flex-row gap-4 w-full sm:w-auto">
-            <Link href="/buchen" className="h-14 px-10 inline-flex items-center justify-center bg-primary text-white text-sm font-bold uppercase tracking-widest hover:bg-primary/90 transition-colors">
+            <Link href="/buchen" className="h-14 px-10 inline-flex items-center justify-center bg-primary text-black text-sm font-bold uppercase tracking-widest hover:bg-white/80 transition-colors">
               Jetzt Buchen <ChevronRight className="ml-2 w-4 h-4" />
             </Link>
             <a href="#booking" className="h-14 px-10 inline-flex items-center justify-center bg-white/5 text-white text-sm font-bold uppercase tracking-widest hover:bg-white/10 transition-colors border border-white/10">
@@ -112,10 +112,10 @@ export default function Home() {
               {packages?.map((pkg) => (
                 <div 
                   key={pkg.id} 
-                  className={`relative flex flex-col bg-card border ${pkg.highlight ? 'border-primary shadow-[0_0_30px_rgba(255,51,51,0.1)]' : 'border-white/10'} p-10 transition-all hover:-translate-y-2 duration-500`}
+                  className={`relative flex flex-col bg-card border ${pkg.highlight ? 'border-white shadow-[0_0_40px_rgba(255,255,255,0.07)]' : 'border-white/10'} p-10 transition-all hover:-translate-y-2 duration-500`}
                 >
                   {pkg.highlight && (
-                    <div className="absolute -top-3 left-1/2 -translate-x-1/2 bg-primary text-white text-[10px] font-bold uppercase tracking-widest px-4 py-1">
+                    <div className="absolute -top-3 left-1/2 -translate-x-1/2 bg-primary text-black text-[10px] font-bold uppercase tracking-widest px-4 py-1">
                       Most Popular
                     </div>
                   )}
@@ -141,7 +141,7 @@ export default function Home() {
                   </div>
 
                   <Button 
-                    className={`w-full h-14 rounded-none uppercase tracking-widest text-xs font-bold transition-all ${pkg.highlight ? 'bg-primary text-white hover:bg-primary/80' : 'bg-white/5 text-white border border-white/10 hover:bg-white hover:text-black'}`}
+                    className={`w-full h-14 rounded-none uppercase tracking-widest text-xs font-bold transition-all ${pkg.highlight ? 'bg-white text-black hover:bg-white/80' : 'bg-white/5 text-white border border-white/10 hover:bg-white hover:text-black'}`}
                     onClick={() => handleBook(pkg.id)}
                   >
                     Jetzt Buchen

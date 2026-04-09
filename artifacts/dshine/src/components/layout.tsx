@@ -20,7 +20,7 @@ export function Layout({ children }: { children: ReactNode }) {
           </nav>
           
           <div className="flex items-center gap-4">
-            <Link href="/buchen" className="hidden md:inline-flex h-10 items-center justify-center bg-white text-black px-6 text-sm font-medium uppercase tracking-wide transition-colors hover:bg-primary hover:text-white">
+            <Link href="/buchen" className="hidden md:inline-flex h-10 items-center justify-center bg-white text-black px-6 text-sm font-medium uppercase tracking-wide transition-colors hover:bg-white/80">
               Jetzt Buchen
             </Link>
           </div>

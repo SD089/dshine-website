@@ -189,7 +189,7 @@ export default function Book() {
 
                   <Button 
                     type="submit" 
-                    className="w-full h-16 rounded-none text-sm font-bold uppercase tracking-widest bg-primary hover:bg-primary/90 text-white transition-colors"
+                    className="w-full h-16 rounded-none text-sm font-bold uppercase tracking-widest bg-white hover:bg-white/80 text-black transition-colors"
                     disabled={createBooking.isPending}
                   >
                     {createBooking.isPending ? "Wird gesendet..." : "Buchungsanfrage Senden"}
