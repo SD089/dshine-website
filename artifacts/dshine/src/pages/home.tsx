@@ -64,29 +64,29 @@ export default function Home() {
         </div>
 
         {/* Content */}
-        <div className="relative z-10 container mx-auto px-6 pb-20 pt-40">
+        <div className="relative z-10 container mx-auto px-5 pb-14 pt-28 md:pb-20 md:pt-40">
           <div className="max-w-4xl">
-            <div className="inline-flex items-center gap-2 mb-8 px-3 py-1.5 border border-white/20 rounded-full">
+            <div className="inline-flex items-center gap-2 mb-6 px-3 py-1.5 border border-white/20 rounded-full">
               <span className="w-1.5 h-1.5 rounded-full bg-white animate-pulse" />
-              <span className="text-xs font-medium text-white/70 tracking-[0.15em] uppercase">Premium Detailing Studio · Deutschland</span>
+              <span className="text-[10px] md:text-xs font-medium text-white/70 tracking-[0.15em] uppercase whitespace-nowrap">Premium Detailing · Deutschland</span>
             </div>
 
-            <h1 className="text-[clamp(3rem,8vw,7rem)] font-black text-white leading-[0.92] tracking-[-0.03em] mb-8">
+            <h1 className="text-[clamp(2.6rem,8vw,7rem)] font-black text-white leading-[0.92] tracking-[-0.03em] mb-6">
               Ihr Fahrzeug.<br />
               <span className="text-white/30">Unser Handwerk.</span>
             </h1>
 
-            <p className="text-white/55 text-lg md:text-xl font-light max-w-2xl leading-relaxed mb-10">
+            <p className="text-white/55 text-base md:text-xl font-light max-w-2xl leading-relaxed mb-8">
               Wir bringen Ihr Fahrzeug auf Showroom-Niveau — mit professioneller Politur, 
               Tiefenreinigung und langlebiger Keramikversiegelung.
             </p>
 
-            <div className="flex flex-wrap gap-4">
-              <Link href="/buchen" className="inline-flex items-center gap-2.5 h-12 px-7 bg-white text-black text-sm font-semibold tracking-wide hover:bg-white/90 transition-all rounded-sm group">
+            <div className="flex flex-col sm:flex-row gap-3">
+              <Link href="/buchen" className="inline-flex items-center justify-center gap-2.5 h-12 px-7 bg-white text-black text-sm font-semibold tracking-wide hover:bg-white/90 transition-all rounded-sm group">
                 Termin vereinbaren
                 <ArrowRight className="w-4 h-4 group-hover:translate-x-0.5 transition-transform" />
               </Link>
-              <a href="#booking" className="inline-flex items-center gap-2 h-12 px-7 border border-white/25 text-white text-sm font-medium tracking-wide hover:border-white/50 hover:bg-white/5 transition-all rounded-sm">
+              <a href="#booking" className="inline-flex items-center justify-center gap-2 h-12 px-7 border border-white/25 text-white text-sm font-medium tracking-wide hover:border-white/50 hover:bg-white/5 transition-all rounded-sm">
                 Pakete ansehen
               </a>
             </div>
@@ -95,12 +95,12 @@ export default function Home() {
 
         {/* Stats bar */}
         <div className="relative z-10 border-t border-white/10 bg-black/60 backdrop-blur-sm">
-          <div className="container mx-auto px-6">
-            <div className="grid grid-cols-1 md:grid-cols-3 divide-x divide-white/10">
+          <div className="container mx-auto px-5">
+            <div className="grid grid-cols-3 divide-x divide-white/10">
               {stats.map((s, i) => (
-                <div key={i} className="py-6 px-8 text-center">
-                  <div className="text-2xl md:text-3xl font-black text-white tracking-tight">{s.value}</div>
-                  <div className="text-xs text-white/40 mt-1 tracking-wide uppercase">{s.label}</div>
+                <div key={i} className="py-5 md:py-6 px-3 md:px-8 text-center">
+                  <div className="text-xl md:text-3xl font-black text-white tracking-tight">{s.value}</div>
+                  <div className="text-[9px] md:text-xs text-white/40 mt-1 tracking-wide uppercase leading-tight">{s.label}</div>
                 </div>
               ))}
             </div>
@@ -109,8 +109,8 @@ export default function Home() {
       </section>
 
       {/* ── WHY DSHINE ── */}
-      <section className="py-28 bg-[#080808]">
-        <div className="container mx-auto px-6">
+      <section className="py-16 md:py-28 bg-[#080808]">
+        <div className="container mx-auto px-5">
           <div className="grid grid-cols-1 md:grid-cols-3 gap-px bg-white/8 border border-white/8 rounded-xl overflow-hidden">
             {[
               {
@@ -129,7 +129,7 @@ export default function Home() {
                 text: "Jedes Fahrzeug wird mit derselben Sorgfalt behandelt — ob Alltagsauto oder Sportwagen."
               }
             ].map((item, i) => (
-              <div key={i} className="bg-[#0d0d0d] p-10 flex flex-col gap-5">
+              <div key={i} className="bg-[#0d0d0d] p-7 md:p-10 flex flex-col gap-5">
                 <div className="w-12 h-12 rounded-lg bg-white/5 border border-white/10 flex items-center justify-center text-white/70">
                   {item.icon}
                 </div>
@@ -165,9 +165,9 @@ export default function Home() {
       </section>
 
       {/* ── ABOUT ── */}
-      <section className="py-28 bg-[#080808]">
-        <div className="container mx-auto px-6">
-          <div className="grid grid-cols-1 lg:grid-cols-2 gap-16 items-center max-w-6xl mx-auto">
+      <section className="py-16 md:py-28 bg-[#080808]">
+        <div className="container mx-auto px-5">
+          <div className="grid grid-cols-1 lg:grid-cols-2 gap-10 md:gap-16 items-center max-w-6xl mx-auto">
             <div className="relative">
               <div className="aspect-[4/3] rounded-xl overflow-hidden">
                 <img
@@ -205,9 +205,9 @@ export default function Home() {
       </section>
 
       {/* ── PACKAGES ── */}
-      <section id="booking" className="py-28 bg-[#0a0a0a]">
-        <div className="container mx-auto px-6">
-          <div className="text-center mb-16 max-w-2xl mx-auto">
+      <section id="booking" className="py-16 md:py-28 bg-[#0a0a0a]">
+        <div className="container mx-auto px-5">
+          <div className="text-center mb-10 md:mb-16 max-w-2xl mx-auto">
             <p className="text-xs font-bold uppercase tracking-[0.2em] text-white/35 mb-5">Unsere Pakete</p>
             <h2 className="text-4xl md:text-5xl font-black text-white mb-5">Unsere Leistungen</h2>
             <p className="text-white/50 text-base leading-relaxed">
@@ -283,10 +283,10 @@ export default function Home() {
       </section>
 
       {/* ── FAQ ── */}
-      <section className="py-28 bg-[#080808]">
-        <div className="container mx-auto px-6">
+      <section className="py-16 md:py-28 bg-[#080808]">
+        <div className="container mx-auto px-5">
           <div className="max-w-3xl mx-auto">
-            <div className="text-center mb-14">
+            <div className="text-center mb-10 md:mb-14">
               <p className="text-xs font-bold uppercase tracking-[0.2em] text-white/35 mb-5">Support</p>
               <h2 className="text-4xl md:text-5xl font-black text-white mb-4">Häufige Fragen</h2>
               <p className="text-white/45 text-base">Alles was Sie über unsere Aufbereitungsprozesse wissen müssen.</p>
@@ -329,19 +329,19 @@ export default function Home() {
       </section>
 
       {/* ── CTA BANNER ── */}
-      <section className="py-24 bg-white">
-        <div className="container mx-auto px-6 text-center">
-          <h2 className="text-4xl md:text-5xl font-black text-black mb-5 leading-tight">
+      <section className="py-16 md:py-24 bg-white">
+        <div className="container mx-auto px-5 text-center">
+          <h2 className="text-3xl md:text-5xl font-black text-black mb-4 leading-tight">
             Bereit für den Unterschied?
           </h2>
-          <p className="text-black/55 text-base max-w-xl mx-auto mb-10">
+          <p className="text-black/55 text-sm md:text-base max-w-xl mx-auto mb-8">
             Vereinbaren Sie jetzt Ihren Termin und erleben Sie, was professionelle Aufbereitung wirklich bedeutet.
           </p>
-          <div className="flex flex-wrap gap-4 justify-center">
-            <Link href="/buchen" className="inline-flex items-center gap-2 h-12 px-8 bg-black text-white text-sm font-semibold tracking-wide hover:bg-black/85 transition-all rounded-sm group">
+          <div className="flex flex-col sm:flex-row gap-3 justify-center">
+            <Link href="/buchen" className="inline-flex items-center justify-center gap-2 h-12 px-8 bg-black text-white text-sm font-semibold tracking-wide hover:bg-black/85 transition-all rounded-sm group">
               Jetzt Termin buchen <ArrowRight className="w-4 h-4 group-hover:translate-x-0.5 transition-transform" />
             </Link>
-            <Link href="/kontakt" className="inline-flex items-center h-12 px-8 border border-black/20 text-black text-sm font-medium tracking-wide hover:border-black/50 hover:bg-black/5 transition-all rounded-sm">
+            <Link href="/kontakt" className="inline-flex items-center justify-center h-12 px-8 border border-black/20 text-black text-sm font-medium tracking-wide hover:border-black/50 hover:bg-black/5 transition-all rounded-sm">
               Kontakt aufnehmen
             </Link>
           </div>
