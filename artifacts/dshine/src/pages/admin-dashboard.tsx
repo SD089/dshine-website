@@ -43,12 +43,12 @@ export default function AdminDashboard() {
     return <div className="min-h-screen bg-black flex items-center justify-center"><div className="animate-spin w-8 h-8 border-2 border-white border-t-transparent rounded-full" /></div>;
   }
 
-  const handleLogout = () => {
+  const handleLogout = (redirectTo: string = "/admin") => {
     logout.mutate(undefined, {
       onSuccess: () => {
         queryClient.invalidateQueries({ queryKey: getAdminMeQueryKey() });
         queryClient.clear();
-        setLocation("/admin");
+        setLocation(redirectTo);
       }
     });
   };
@@ -79,7 +79,13 @@ export default function AdminDashboard() {
       <header className="sticky top-0 z-50 w-full border-b border-white/10 bg-[#111111]">
         <div className="container mx-auto px-6 h-16 flex items-center justify-between">
           <div className="flex items-center gap-3">
-            <span className="text-xl font-bold tracking-tight text-white">DShine.</span>
+            <button
+              onClick={() => handleLogout("/")}
+              className="text-xl font-bold tracking-tight text-white hover:text-white/70 transition-colors cursor-pointer"
+              title="Abmelden und zur Startseite"
+            >
+              DShine.
+            </button>
             <span className="text-white/30 text-sm">Admin-Bereich</span>
           </div>
           
