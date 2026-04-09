@@ -196,10 +196,8 @@ export default function Home() {
               </p>
               <ul className="space-y-3.5">
                 {[
-                  "Über 10 Jahre Erfahrung in der High-End Aufbereitung",
-                  "Ausschließlich Premium-Produkte und neueste Techniken",
-                  "Strenge Qualitätskontrolle bei jedem Fahrzeug",
-                  "Zertifizierter Partner für Keramikversiegelungen"
+                  "10 Jahre Erfahrung",
+                  "Zertifizierter Aufbereiter mit Liebe zu Autos"
                 ].map((item, i) => (
                   <li key={i} className="flex items-center gap-3 text-white/75 text-sm">
                     <CircleCheck className="w-4 h-4 text-white/50 shrink-0" />
