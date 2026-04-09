@@ -71,7 +71,7 @@ export default function Book() {
         <div className="container mx-auto px-4 relative z-10">
           <div className="max-w-3xl mx-auto">
             <div className="mb-12">
-              <h1 className="text-4xl md:text-5xl font-bold uppercase tracking-tighter mb-4">Termin <span className="text-primary">Buchen</span></h1>
+              <h1 className="text-4xl md:text-5xl font-bold uppercase tracking-tighter mb-4">Termin Buchen</h1>
               <p className="text-white/50 font-light text-lg">Hinterlassen Sie uns Ihre Daten und das gewünschte Paket. Wir kontaktieren Sie umgehend für eine Terminvereinbarung.</p>
             </div>
 

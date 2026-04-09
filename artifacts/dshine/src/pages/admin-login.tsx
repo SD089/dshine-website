@@ -66,8 +66,8 @@ export default function AdminLogin() {
           <div className="w-16 h-16 mx-auto bg-white/5 border border-white/10 rounded-full flex items-center justify-center mb-6">
             <Lock className="w-6 h-6 text-primary" />
           </div>
-          <h1 className="text-2xl font-bold uppercase tracking-widest mb-2">Admin Portal</h1>
-          <p className="text-white/50 text-sm">DShine Studio Management</p>
+          <h1 className="text-2xl font-bold uppercase tracking-widest mb-2">Adminbereich</h1>
+          <p className="text-white/50 text-sm">DShine Studio Verwaltung</p>
         </div>
 
         <Form {...form}>

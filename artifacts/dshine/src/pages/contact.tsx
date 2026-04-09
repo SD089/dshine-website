@@ -65,7 +65,7 @@ export default function Contact() {
             
             <div className="lg:col-span-4 flex flex-col justify-center">
               <div className="mb-12">
-                <h1 className="text-4xl md:text-5xl font-bold uppercase tracking-tighter mb-4">Kontakt <br/><span className="text-primary">Aufnehmen</span></h1>
+                <h1 className="text-4xl md:text-5xl font-bold uppercase tracking-tighter mb-4">Kontakt aufnehmen</h1>
                 <p className="text-white/50 font-light text-lg">Fragen zu unseren Paketen oder individuelle Wünsche? Wir sind für Sie da.</p>
               </div>
 

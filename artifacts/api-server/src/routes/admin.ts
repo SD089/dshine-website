@@ -22,8 +22,10 @@ router.post("/admin/login", async (req, res): Promise<void> => {
 });
 
 router.post("/admin/logout", async (req, res): Promise<void> => {
-  (req.session as Record<string, unknown>).adminLoggedIn = false;
-  res.json({ success: true });
+  req.session.destroy(() => {
+    res.clearCookie("connect.sid");
+    res.json({ success: true });
+  });
 });
 
 router.get("/admin/me", async (req, res): Promise<void> => {
