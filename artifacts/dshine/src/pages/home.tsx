@@ -113,7 +113,7 @@ export default function Home() {
               {packages?.map((pkg) => (
                 <div 
                   key={pkg.id} 
-                  className={`relative flex flex-col rounded-lg p-8 ${
+                  className={`relative flex flex-col rounded-lg p-8 transition-transform duration-300 hover:-translate-y-2 ${
                     pkg.highlight 
                       ? 'border-2 border-white bg-[#1a1a1a]' 
                       : 'border border-white/20 bg-[#1a1a1a]'
@@ -158,6 +158,17 @@ export default function Home() {
               ))}
             </div>
           )}
+
+          {/* Spezielle Anfrage */}
+          <div className="mt-12 text-center">
+            <p className="text-white/40 text-sm mb-4">Nichts Passendes dabei? Kein Problem.</p>
+            <Link
+              href="/kontakt"
+              className="inline-flex items-center gap-2 px-8 py-3 border border-white/30 text-white text-sm font-medium rounded hover:bg-white/5 hover:border-white transition-all duration-200"
+            >
+              Spezielle Anfrage stellen
+            </Link>
+          </div>
         </div>
       </section>
       
