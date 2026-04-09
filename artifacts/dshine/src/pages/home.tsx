@@ -177,10 +177,6 @@ export default function Home() {
                   className="w-full h-full object-cover"
                 />
               </div>
-              <div className="absolute bottom-6 left-6 bg-black/85 backdrop-blur-sm border border-white/10 px-6 py-4 rounded-lg">
-                <div className="text-3xl font-black text-white">10+</div>
-                <div className="text-white/45 text-xs font-medium uppercase tracking-[0.1em] mt-0.5">Jahre Erfahrung</div>
-              </div>
             </div>
 
             <div>
@@ -196,7 +192,6 @@ export default function Home() {
               </p>
               <ul className="space-y-3.5">
                 {[
-                  "10 Jahre Erfahrung",
                   "Zertifizierter Aufbereiter mit Liebe zu Autos"
                 ].map((item, i) => (
                   <li key={i} className="flex items-center gap-3 text-white/75 text-sm">
