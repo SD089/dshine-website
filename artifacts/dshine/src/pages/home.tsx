@@ -1,12 +1,32 @@
-import { useEffect } from "react";
+import { useEffect, useState } from "react";
 import { Layout } from "@/components/layout";
 import { Link, useLocation } from "wouter";
 import { useListPackages } from "@workspace/api-client-react";
-import { ChevronRight, ShieldCheck, Sparkles, Timer, Check } from "lucide-react";
+import { ChevronRight, ShieldCheck, Sparkles, Timer, Check, CircleCheck, ChevronDown } from "lucide-react";
+
+const faqs = [
+  {
+    question: "Wie lange dauert eine Fahrzeugaufbereitung?",
+    answer: "Je nach Paket und Fahrzeugzustand dauert eine professionelle Aufbereitung zwischen 4 und 12 Stunden. Das Standard-Paket ist in der Regel an einem Tag abgeschlossen, während das Full House-Paket bis zu zwei Tage in Anspruch nehmen kann."
+  },
+  {
+    question: "Was ist eine Keramikversiegelung?",
+    answer: "Eine Keramikversiegelung ist eine flüssige Polymer-Beschichtung, die chemisch mit dem Fahrzeuglack verbindet. Sie bildet eine harte, transparente Schutzschicht, die jahrelangen Schutz vor UV-Strahlen, Schmutz, Wasser und leichten Kratzern bietet."
+  },
+  {
+    question: "Muss ich mein Auto vor der Abgabe waschen?",
+    answer: "Nein, das ist nicht notwendig. Eine gründliche Vorwäsche ist Bestandteil jedes unserer Pakete. Geben Sie Ihr Fahrzeug einfach in dem Zustand ab, in dem es sich befindet."
+  },
+  {
+    question: "Wie pflege ich mein Auto nach einer Keramikversiegelung?",
+    answer: "Nach der Versiegelung empfehlen wir die ersten 7 Tage auf Wäschen zu verzichten. Danach reicht regelmäßiges Waschen mit einem pH-neutralen Shampoo aus. Vermeiden Sie Bürstenwaschanlagen — eine Handwäsche oder kontaktlose Wäsche ist ideal."
+  }
+];
 
 export default function Home() {
   const [, setLocation] = useLocation();
   const { data: packages, isLoading } = useListPackages();
+  const [openFaq, setOpenFaq] = useState<number | null>(null);
 
   useEffect(() => {
     const hash = window.location.hash.replace("#", "");
@@ -29,8 +49,8 @@ export default function Home() {
         <div className="absolute inset-0 z-0">
           <img 
             src="/images/hero-car.png" 
-            alt="Black sports car" 
-            className="w-full h-full object-cover opacity-40 mix-blend-luminosity"
+            alt="BMW wird professionell poliert" 
+            className="w-full h-full object-cover opacity-45 mix-blend-luminosity"
           />
           <div className="absolute inset-0 bg-gradient-to-t from-background via-background/60 to-transparent" />
         </div>
@@ -96,8 +116,68 @@ export default function Home() {
         </div>
       </section>
 
+      {/* Überlegener Schutz */}
+      <section className="relative h-[55vh] flex items-center justify-center overflow-hidden">
+        <img
+          src="/images/ceramic-coating.png"
+          alt="Keramikversiegelung Wasserperlen"
+          className="absolute inset-0 w-full h-full object-cover opacity-60"
+        />
+        <div className="absolute inset-0 bg-black/50" />
+        <div className="relative z-10 text-center max-w-2xl mx-auto px-6">
+          <h2 className="text-3xl md:text-4xl font-bold text-white mb-4">Überlegener Schutz</h2>
+          <p className="text-white/70 text-base md:text-lg leading-relaxed">
+            Unsere High-End Keramikversiegelungen bieten jahrelangen Schutz vor Umwelteinflüssen und erleichtern die Reinigung enorm.
+          </p>
+        </div>
+      </section>
+
+      {/* Handwerkskunst aus Leidenschaft */}
+      <section className="py-24 bg-[#0d0d0d]">
+        <div className="container mx-auto px-4">
+          <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center max-w-6xl mx-auto">
+            <div className="relative rounded-xl overflow-hidden aspect-[4/3]">
+              <img
+                src="/images/studio.png"
+                alt="DShine Detailing Studio"
+                className="w-full h-full object-cover"
+              />
+              <div className="absolute bottom-4 left-4 bg-black/80 backdrop-blur-sm border border-white/10 px-5 py-3 rounded-lg">
+                <div className="text-2xl font-bold text-white">10+</div>
+                <div className="text-white/50 text-xs uppercase tracking-widest">Jahre Erfahrung</div>
+              </div>
+            </div>
+
+            <div>
+              <h2 className="text-3xl md:text-4xl font-bold text-white mb-5 leading-tight">
+                Handwerkskunst aus<br />Leidenschaft.
+              </h2>
+              <p className="text-white/60 text-base leading-relaxed mb-4">
+                DShine wurde mit einer klaren Vision gegründet: Fahrzeugpflege auf höchstem Niveau. Wir betrachten jedes Auto nicht nur als Fortbewegungsmittel, sondern als Kunstwerk, das die bestmögliche Behandlung verdient.
+              </p>
+              <p className="text-white/60 text-base leading-relaxed mb-8">
+                In unserem hochmodernen Studio in Deutschland kombinieren wir traditionelle Handwerkskunst mit innovativer Technologie, um unvergleichliche Ergebnisse zu erzielen.
+              </p>
+              <ul className="space-y-3">
+                {[
+                  "Über 10 Jahre Erfahrung in der High-End Aufbereitung",
+                  "Ausschließlich Premium-Produkte und neueste Techniken",
+                  "Strenge Qualitätskontrolle bei jedem Fahrzeug",
+                  "Zertifizierter Partner für Keramikversiegelungen"
+                ].map((item, i) => (
+                  <li key={i} className="flex items-center gap-3 text-white/80 text-sm">
+                    <CircleCheck className="w-5 h-5 text-white shrink-0" />
+                    <span className="font-medium">{item}</span>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          </div>
+        </div>
+      </section>
+
       {/* Packages */}
-      <section id="booking" className="py-20 bg-[#0d0d0d]">
+      <section id="booking" className="py-20 bg-[#0a0a0a]">
         <div className="container mx-auto px-4">
           <div className="text-center mb-16">
             <h2 className="text-4xl md:text-5xl font-bold text-white mb-4">Unsere Leistungen</h2>
@@ -171,13 +251,42 @@ export default function Home() {
           </div>
         </div>
       </section>
-      
+
+      {/* Häufige Fragen */}
+      <section className="py-24 bg-[#0d0d0d]">
+        <div className="container mx-auto px-4 max-w-3xl">
+          <div className="text-center mb-16">
+            <h2 className="text-4xl md:text-5xl font-bold text-white mb-4">Häufige Fragen</h2>
+            <p className="text-white/50 text-base">Alles was Sie über unsere Aufbereitungsprozesse wissen müssen.</p>
+          </div>
+
+          <div className="space-y-2">
+            {faqs.map((faq, i) => (
+              <div key={i} className="border border-white/10 rounded-lg overflow-hidden">
+                <button
+                  className="w-full flex items-center justify-between px-6 py-5 text-left text-white hover:bg-white/5 transition-colors"
+                  onClick={() => setOpenFaq(openFaq === i ? null : i)}
+                >
+                  <span className="text-sm font-medium pr-4">{faq.question}</span>
+                  <ChevronDown className={`w-4 h-4 shrink-0 text-white/50 transition-transform duration-200 ${openFaq === i ? 'rotate-180' : ''}`} />
+                </button>
+                {openFaq === i && (
+                  <div className="px-6 pb-5 text-white/60 text-sm leading-relaxed border-t border-white/10 pt-4">
+                    {faq.answer}
+                  </div>
+                )}
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
       {/* Image break */}
       <section className="h-[60vh] relative w-full border-y border-white/5 overflow-hidden group">
         <div className="absolute inset-0 bg-black/40 z-10 group-hover:bg-transparent transition-all duration-1000" />
         <img 
           src="/images/interior.png" 
-          alt="Interior detailing" 
+          alt="Audi wird poliert" 
           className="w-full h-full object-cover grayscale opacity-60 group-hover:grayscale-0 group-hover:opacity-100 transition-all duration-1000 scale-105 group-hover:scale-100" 
         />
         <div className="absolute inset-0 z-20 flex items-center justify-center pointer-events-none">

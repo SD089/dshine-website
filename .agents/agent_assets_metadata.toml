@@ -5,7 +5,7 @@ outputs = []
 id = "vF8qH469r1dd3-YvYbwSi"
 uri = "file://artifacts/dshine/public/images/hero-car.png"
 type = "image"
-title = "Black sports car hero"
+title = "generated_image"
 
 [[generated]]
 id = "Mn_5pdl-vKRBbv9jfym6I"
@@ -17,4 +17,16 @@ title = "Car polishing close up"
 id = "QHOleflqlvtM5ga_YgKIB"
 uri = "file://artifacts/dshine/public/images/interior.png"
 type = "image"
-title = "Luxury car interior"
+title = "generated_image"
+
+[[generated]]
+id = "k0e5lRHdVZaSSx2Bmfbvx"
+uri = "file://artifacts/dshine/public/images/ceramic-coating.png"
+type = "image"
+title = "generated_image"
+
+[[generated]]
+id = "B_2ObS7YD6QZRU7Nhd29f"
+uri = "file://artifacts/dshine/public/images/studio.png"
+type = "image"
+title = "generated_image"
