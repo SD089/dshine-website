@@ -5,25 +5,21 @@ import { Lock } from "lucide-react";
 export function Layout({ children }: { children: ReactNode }) {
   return (
     <div className="min-h-[100dvh] flex flex-col bg-background text-foreground dark">
-      <header className="sticky top-0 z-50 w-full border-b border-white/5 bg-background/80 backdrop-blur-md">
-        <div className="container mx-auto px-4 h-20 flex items-center justify-between">
-          <Link href="/" className="flex items-center gap-2 group">
-            <span className="text-2xl font-bold tracking-tighter uppercase">
-              D<span className="text-primary">Shine</span>
+      <header className="sticky top-0 z-50 w-full border-b border-white/10 bg-[#111111]">
+        <div className="container mx-auto px-6 h-16 flex items-center justify-between">
+          <Link href="/" className="flex items-center">
+            <span className="text-xl font-bold tracking-tight text-white">
+              DShine<span className="text-white">.</span>
             </span>
           </Link>
           
-          <nav className="hidden md:flex items-center gap-8 text-sm font-medium tracking-wide uppercase">
-            <Link href="/" className="hover:text-primary transition-colors">Startseite</Link>
-            <Link href="/buchen" className="hover:text-primary transition-colors">Buchen</Link>
-            <Link href="/kontakt" className="hover:text-primary transition-colors">Kontakt</Link>
+          <nav className="hidden md:flex items-center gap-8 text-sm font-normal text-white/80">
+            <a href="/#booking" className="hover:text-white transition-colors">Leistungen</a>
+            <Link href="/buchen" className="hover:text-white transition-colors">Buchen</Link>
+            <Link href="/kontakt" className="hover:text-white transition-colors">Kontakt</Link>
           </nav>
-          
-          <div className="flex items-center gap-4">
-            <Link href="/buchen" className="hidden md:inline-flex h-10 items-center justify-center bg-white text-black px-6 text-sm font-medium uppercase tracking-wide transition-colors hover:bg-white/80">
-              Jetzt Buchen
-            </Link>
-          </div>
+
+          <div className="w-24 hidden md:block" />
         </div>
       </header>
 
@@ -31,25 +27,21 @@ export function Layout({ children }: { children: ReactNode }) {
         {children}
       </main>
 
-      <footer className="border-t border-white/5 bg-black py-12 mt-24">
-        <div className="container mx-auto px-4 flex flex-col md:flex-row items-center justify-between gap-6">
-          <div className="flex flex-col items-center md:items-start gap-2">
-            <span className="text-xl font-bold tracking-tighter uppercase">
-              D<span className="text-primary">Shine</span>
+      <footer className="border-t border-white/10 bg-[#111111] py-10 mt-16">
+        <div className="container mx-auto px-6 flex flex-col md:flex-row items-center justify-between gap-4">
+          <div className="flex flex-col items-center md:items-start gap-1">
+            <span className="text-base font-bold tracking-tight text-white">
+              DShine.
             </span>
-            <p className="text-muted-foreground text-sm">
-              Premium Car Detailing & Polishing
-            </p>
-            <p className="text-muted-foreground text-sm mt-2">
-              Inhaber: Selman Delic
-            </p>
+            <p className="text-white/40 text-sm">Premium Car Detailing & Polishing</p>
+            <p className="text-white/40 text-sm">Inhaber: Selman Delic</p>
           </div>
           
-          <div className="flex gap-6 text-sm text-muted-foreground">
+          <div className="flex gap-6 text-sm text-white/40">
             <Link href="/kontakt" className="hover:text-white transition-colors">Kontakt</Link>
             <Link href="/buchen" className="hover:text-white transition-colors">Buchen</Link>
-            <Link href="/admin" className="hover:text-white transition-colors flex items-center gap-1 group">
-              <Lock className="w-3 h-3 group-hover:text-primary transition-colors" /> Admin
+            <Link href="/admin" className="hover:text-white transition-colors flex items-center gap-1">
+              <Lock className="w-3 h-3" /> Admin
             </Link>
           </div>
         </div>

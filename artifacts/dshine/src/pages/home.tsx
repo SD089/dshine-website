@@ -1,6 +1,5 @@
 import { useEffect } from "react";
 import { Layout } from "@/components/layout";
-import { Button } from "@/components/ui/button";
 import { Link, useLocation } from "wouter";
 import { useListPackages } from "@workspace/api-client-react";
 import { ChevronRight, ShieldCheck, Sparkles, Timer, Check } from "lucide-react";
@@ -38,7 +37,7 @@ export default function Home() {
         
         <div className="container relative z-10 mx-auto px-4 flex flex-col items-center text-center">
           <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-white/5 border border-white/10 text-white/80 text-xs font-medium uppercase tracking-widest mb-8">
-            <Sparkles className="w-3 h-3 text-primary" />
+            <Sparkles className="w-3 h-3 text-white" />
             <span>Premium Detailing Studio</span>
           </div>
           
@@ -52,11 +51,11 @@ export default function Home() {
           </p>
           
           <div className="flex flex-col sm:flex-row gap-4 w-full sm:w-auto">
-            <Link href="/buchen" className="h-14 px-10 inline-flex items-center justify-center bg-primary text-black text-sm font-bold uppercase tracking-widest hover:bg-white/80 transition-colors">
+            <Link href="/buchen" className="h-14 px-10 inline-flex items-center justify-center bg-white text-black text-sm font-bold uppercase tracking-widest hover:bg-white/80 transition-colors">
               Jetzt Buchen <ChevronRight className="ml-2 w-4 h-4" />
             </Link>
             <a href="#booking" className="h-14 px-10 inline-flex items-center justify-center bg-white/5 text-white text-sm font-bold uppercase tracking-widest hover:bg-white/10 transition-colors border border-white/10">
-              Pakete ansehen
+              Leistungen ansehen
             </a>
           </div>
         </div>
@@ -67,7 +66,7 @@ export default function Home() {
         <div className="container mx-auto px-4">
           <div className="grid grid-cols-1 md:grid-cols-3 gap-16 max-w-5xl mx-auto">
             <div className="flex flex-col items-center text-center gap-6">
-              <div className="w-16 h-16 rounded-full bg-primary/10 text-primary flex items-center justify-center">
+              <div className="w-16 h-16 rounded-full bg-white/5 text-white flex items-center justify-center border border-white/10">
                 <Sparkles className="w-8 h-8" />
               </div>
               <div>
@@ -98,54 +97,63 @@ export default function Home() {
       </section>
 
       {/* Packages */}
-      <section id="booking" className="py-32 bg-black">
+      <section id="booking" className="py-20 bg-[#0d0d0d]">
         <div className="container mx-auto px-4">
-          <div className="text-center mb-24">
-            <h2 className="text-4xl md:text-5xl font-bold uppercase tracking-tighter mb-6">Unsere <span className="text-primary">Pakete</span></h2>
-            <p className="text-white/50 max-w-2xl mx-auto font-light text-lg">Wählen Sie das passende Pflegepaket für Ihr Fahrzeug. Vom Basis-Setup bis zur ultimativen Keramik-Behandlung.</p>
+          <div className="text-center mb-16">
+            <h2 className="text-4xl md:text-5xl font-bold text-white mb-4">Unsere Leistungen</h2>
+            <p className="text-white/50 max-w-2xl mx-auto text-base">
+              Wählen Sie das passende Paket für Ihr Fahrzeug. Jedes Paket wird mit höchster Präzision ausgeführt.
+            </p>
           </div>
 
           {isLoading ? (
-            <div className="flex justify-center"><div className="animate-spin w-8 h-8 border-2 border-primary border-t-transparent rounded-full" /></div>
+            <div className="flex justify-center"><div className="animate-spin w-8 h-8 border-2 border-white border-t-transparent rounded-full" /></div>
           ) : (
-            <div className="grid grid-cols-1 md:grid-cols-3 gap-8 max-w-6xl mx-auto">
+            <div className="grid grid-cols-1 md:grid-cols-3 gap-6 max-w-5xl mx-auto">
               {packages?.map((pkg) => (
                 <div 
                   key={pkg.id} 
-                  className={`relative flex flex-col bg-card border ${pkg.highlight ? 'border-white shadow-[0_0_40px_rgba(255,255,255,0.07)]' : 'border-white/10'} p-10 transition-all hover:-translate-y-2 duration-500`}
+                  className={`relative flex flex-col rounded-lg p-8 ${
+                    pkg.highlight 
+                      ? 'border-2 border-white bg-[#1a1a1a]' 
+                      : 'border border-white/20 bg-[#1a1a1a]'
+                  }`}
                 >
                   {pkg.highlight && (
-                    <div className="absolute -top-3 left-1/2 -translate-x-1/2 bg-primary text-black text-[10px] font-bold uppercase tracking-widest px-4 py-1">
-                      Most Popular
+                    <div className="absolute -top-3.5 left-1/2 -translate-x-1/2 bg-white text-black text-[10px] font-bold uppercase tracking-widest px-4 py-1 rounded-sm">
+                      AM BELIEBTESTEN
                     </div>
                   )}
                   
-                  <div className="mb-8">
-                    <h3 className="text-2xl font-bold uppercase tracking-widest mb-4">{pkg.name}</h3>
-                    <div className="flex items-baseline gap-1 mb-6">
-                      <span className="text-5xl font-light tracking-tighter">{pkg.price}</span>
-                      <span className="text-white/50 text-xl">€</span>
+                  <div className="mb-2">
+                    <h3 className="text-xl font-bold uppercase text-white mb-2">{pkg.name}</h3>
+                    <p className="text-white/50 text-sm leading-relaxed mb-5">{pkg.description}</p>
+                    <div className="text-4xl font-bold text-white mb-6">
+                      {pkg.price}€
                     </div>
-                    <p className="text-sm text-white/50 min-h-[48px] leading-relaxed">{pkg.description}</p>
                   </div>
 
-                  <div className="flex-1 mb-10">
-                    <ul className="space-y-4">
+                  <div className="flex-1 mb-8">
+                    <ul className="space-y-3">
                       {pkg.features.map((feature, i) => (
-                        <li key={i} className="flex items-start gap-4 text-sm text-white/80">
-                          <Check className="w-4 h-4 text-primary shrink-0 mt-0.5" />
-                          <span className="leading-snug">{feature}</span>
+                        <li key={i} className="flex items-center gap-3 text-sm text-white/80">
+                          <Check className="w-4 h-4 text-white shrink-0" />
+                          <span>{feature}</span>
                         </li>
                       ))}
                     </ul>
                   </div>
 
-                  <Button 
-                    className={`w-full h-14 rounded-none uppercase tracking-widest text-xs font-bold transition-all ${pkg.highlight ? 'bg-white text-black hover:bg-white/80' : 'bg-white/5 text-white border border-white/10 hover:bg-white hover:text-black'}`}
+                  <button 
+                    className={`w-full py-3 rounded text-sm font-medium transition-all ${
+                      pkg.highlight 
+                        ? 'bg-white text-black hover:bg-white/90' 
+                        : 'bg-transparent text-white border border-white/40 hover:border-white hover:bg-white/5'
+                    }`}
                     onClick={() => handleBook(pkg.id)}
                   >
-                    Jetzt Buchen
-                  </Button>
+                    Wählen
+                  </button>
                 </div>
               ))}
             </div>
