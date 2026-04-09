@@ -89,7 +89,7 @@ export default function AdminDashboard() {
             <span className="text-white/30 text-sm">Admin-Bereich</span>
           </div>
           
-          <Button variant="ghost" size="sm" onClick={handleLogout} className="text-white/50 hover:text-white text-xs tracking-wide gap-2">
+          <Button variant="ghost" size="sm" onClick={() => handleLogout("/")} className="text-white/50 hover:text-white text-xs tracking-wide gap-2">
             <LogOut className="w-4 h-4" /> Abmelden
           </Button>
         </div>
